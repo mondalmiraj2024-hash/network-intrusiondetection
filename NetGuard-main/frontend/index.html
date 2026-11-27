@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetGuard | Intrusion Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>🛡 NetGuard</h2>
+        <p class="subtitle">SECURITY SYSTEM</p>
+
+        <nav>
+            <a class="active" href="#overview">▦ Dashboard</a>
+            <a href="#detection">⌕ Threat Detection</a>
+            <a href="#analytics">▥ Analytics</a>
+            <a href="#history">◷ Detection History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            API Connection
+            <strong id="apiStatus">Checking...</strong>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Network Security Dashboard</h1>
+                <p>AI-Powered Network Intrusion Detection System</p>
+            </div>
+            <span class="admin">ADMIN</span>
+        </header>
+
+        <section id="overview">
+            <h2>Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Scans</p>
+                    <h2 id="totalScans">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Attacks Detected</p>
+                    <h2 id="totalAttacks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Normal Traffic</p>
+                    <h2 id="normalTraffic">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Detection Rate</p>
+                    <h2 id="detectionRate">0%</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="detection" class="detection-section">
+            <h2>Network Traffic Analysis</h2>
+            <p>Upload a JSON file containing 42 network traffic features.</p>
+
+            <div class="input-card">
+                <label for="jsonFile">Upload Network Traffic JSON</label>
+                <input type="file" id="jsonFile" accept=".json,application/json">
+
+                <label for="jsonInput">Or paste JSON data</label>
+                <textarea id="jsonInput" placeholder="Paste your 42-feature JSON data here..."></textarea>
+
+                <button id="predictBtn" onclick="predictTraffic()">
+                    Analyze Network Traffic
+                </button>
+
+                <p id="errorMessage"></p>
+            </div>
+        </section>
+
+        <section class="result-section">
+            <h2>Detection Result</h2>
+
+            <div class="result-card" id="resultCard">
+                <h3 id="prediction">Waiting for analysis</h3>
+                <p id="probability">Attack Probability: --</p>
+                <div class="progress">
+                    <div id="probabilityBar"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics" class="analytics-section">
+            <h2>Security Analytics</h2>
+
+            <div class="chart-card">
+                <canvas id="trafficChart"></canvas>
+            </div>
+        </section>
+
+        <section id="history">
+            <h2>Recent Detection History</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Prediction</th>
+                            <th>Attack Probability</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="4">No detection records yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            Network Intrusion Detection System | Machine Learning Project
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
